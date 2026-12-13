@@ -3,18 +3,6 @@ import Link from 'next/link'
 import { resolveImageUrl } from '@/lib/images'
 import type { SpecialOffer } from '@shared/types/specialOffer'
 
-/**
- * The bonus type whose offers carry a Claim button.
- *
- * WHY A TYPE AND NOT THE LINK. Claim used to appear on any offer that happened
- * to carry an affiliate URL, which made the primary action a property of the
- * data rather than an editorial decision: filing a bonus under "Free Spins"
- * or "Cashback" still produced a Claim button, because those offers have links
- * too. Claim now means one thing — this is a Special Offer — and whether the
- * offer has a link of its own no longer decides it.
- */
-export const CLAIMABLE_BONUS_CATEGORY = 'special-offers'
-
 /** What the first column names: the casino (listings) or the bonus type (a casino's own page). */
 type Lead = 'casino' | 'type'
 
@@ -77,11 +65,10 @@ export function OfferTable({
  * One offer as a row of the offers table: whose it is, its name (the link to
  * its page), the amount in lime, and the action.
  *
- * Claim belongs to the Special Offers bonus type and to nothing else:
+ * Claim is on EVERY bonus type now. Where it goes depends on the offer:
  *   Special Offers + link   →  Claim → the casino (the title is the way to the
  *                              details)
  *   Special Offers, NO link →  Claim → the offer's own page
- *   any other bonus type    →  "Details →"
  *
  * `logo` lets a casino page pass its own logo: the offers it lists arrive
  * without their casino attached. `claim={false}` is that page's list, which
@@ -102,9 +89,12 @@ export default function SpecialOfferCard({
   const casinoName = offer.casino?.name ?? ''
   const href = `/special-offers/${offer.slug}`
 
-  // Claim is a property of the bonus TYPE, not of whether a link happens
-  // to be filled in. See CLAIMABLE_BONUS_CATEGORY.
-  const claimable = offer.bonus_category_slug === CLAIMABLE_BONUS_CATEGORY
+  // EVERY bonus type carries a Claim. It used to be the Special Offers type
+  // alone, which meant a Free Spins or Cashback bonus with a perfectly good
+  // link rendered no way to take it. Where the button GOES is decided below:
+  // the offer's own link when it has one, else the offer's page, where the
+  // terms and the operator are.
+  const claimable = true
 
   return (
     <tr className="border-b border-line transition-colors last:border-b-0 hover:bg-surface max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:items-center max-md:gap-x-3 max-md:gap-y-1.5 max-md:p-4">
