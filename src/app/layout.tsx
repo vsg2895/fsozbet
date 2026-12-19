@@ -288,7 +288,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {/* Footer — the mockup's `footer.ft`: the lime 18+ band, the brand and
             its claim → spin → cash-out line beside Explore / Legal /
             Policies, and the legal bar. */}
-        <footer className="mt-14 border-t border-line bg-night">
+        <footer className="mt-10 border-t border-line bg-night">
           {/* Not `aria-hidden`: the sentence beside it never says the age, so
               a screen reader needs the "18+" too. */}
           <div className="bg-brand text-brand-ink">
