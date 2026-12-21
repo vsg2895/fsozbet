@@ -14,10 +14,23 @@ import Link from 'next/link'
  * so the burger beside them keeps its place on a 320px phone. `onDark` is for the footer, which
  * sits on a deeper black: only the tagline shifts to the footer's own grey.
  */
+/*
+ * The line under the wordmark, overridable from the admin.
+ *
+ * A DEFAULT rather than a required prop: Logo is rendered twice in the layout
+ * (header and footer) and the two must never drift, and a site whose admin has
+ * set nothing — or whose copy endpoint was unreachable — has to go on showing
+ * this exact string. `tagline={undefined}` therefore lands here, which is what
+ * the layout passes when the field is unset.
+ */
+const DEFAULT_TAGLINE = 'Free spins, fairly rated'
+
 export default function Logo({
   className = '',
   onDark = false,
+  tagline = DEFAULT_TAGLINE,
 }: {
+  tagline?: string
   className?: string
   onDark?: boolean
 }) {
@@ -44,7 +57,7 @@ export default function Logo({
             onDark ? 'text-night-muted' : 'text-muted'
           }`}
         >
-          Free spins, fairly rated
+          {tagline}
         </span>
       </span>
     </Link>
