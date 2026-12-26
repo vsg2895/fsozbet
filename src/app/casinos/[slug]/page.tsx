@@ -134,6 +134,29 @@ async function resolveTruncatedSlug(fragment: string): Promise<string | null> {
 export default async function CasinoDetailPage({ params }: Props) {
   const { slug } = await params
 
+  /*
+   * The closing row of other casinos, STARTED HERE rather than fetched after
+   * the casino itself. It never needed to wait: the row only filters the list,
+   * and nothing in the request depends on the casino this page is about.
+   * Awaited a dozen lines down it cost a second round trip to the API on every
+   * casino page; started here it overlaps with the first one.
+   *
+   * `.then(…).catch(() => null)` is attached NOW, not at the await, and that is
+   * the load-bearing part. The block below can leave this function through
+   * `permanentRedirect()` or `notFound()` without ever reaching the await, and
+   * a promise that rejects with nothing listening is an unhandled rejection.
+   *
+   * Unwrapping `data` belongs INSIDE the handled chain, for the same reason it
+   * used to sit inside the old `.then()`. `publicFetch` returns `res.json()`
+   * with no validation, so a 200 carrying `{"data": null}` is a shape this has
+   * to survive: unwrapped here, `?.` below sees `null` and the row is simply
+   * left out — which is what an unreachable API has always produced. Unwrapped
+   * at the await instead, that response would throw out of the page.
+   */
+  const casinosRead = getCasinos()
+    .then(({ data }) => data)
+    .catch(() => null)
+
   let casino
   try {
     casino = (await getCasino(slug)).data
@@ -172,9 +195,9 @@ export default async function CasinoDetailPage({ params }: Props) {
   // parts of one page rather than three unrelated blocks.
   // "More top spin casinos": two others, in the site's own order — one row of
   // the two-up grid. A failure only drops the section.
-  const others = await getCasinos()
-    .then(({ data }) => data.filter((c) => c.slug !== casino.slug).slice(0, 2))
-    .catch(() => [])
+  const others = (await casinosRead)
+    ?.filter((c) => c.slug !== casino.slug)
+    .slice(0, 2) ?? []
 
   const graph = [
     buildWebPageSchema({
