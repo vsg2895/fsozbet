@@ -52,7 +52,7 @@ export default function Logo({
         <span className="font-display text-[18px] font-extrabold text-ink min-[22.5rem]:text-[20px]">
           fsozbet<span className="sr-only"> home</span>
         </span>
-        <span
+        <span aria-hidden
           className={`whitespace-nowrap font-mono text-[11px] font-medium uppercase tracking-[0.06em] max-[22.5rem]:hidden ${
             onDark ? 'text-night-muted' : 'text-muted'
           }`}

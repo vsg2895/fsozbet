@@ -44,7 +44,7 @@ export default function BonusCategoryNav({ sections }: { sections: BonusSection[
           <i className="h-2.5 w-2.5 rounded-full bg-line-soft" />
           <i className="h-2.5 w-2.5 rounded-full bg-line-soft" />
           <span className="ml-2 min-w-0 truncate text-xs text-muted">
-            bonus_types — {total} {total === 1 ? 'offer' : 'offers'}
+            Bonus types — {total} {total === 1 ? 'offer' : 'offers'}
           </span>
         </div>
         <ul role="list">

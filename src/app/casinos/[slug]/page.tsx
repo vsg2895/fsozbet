@@ -253,7 +253,7 @@ export default async function CasinoDetailPage({ params }: Props) {
                   {casino.name}
                 </h1>
                 <p className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-ink-soft">
-                  <span className="text-[15px] tracking-[1px] text-gold" role="img" aria-label={`${casino.rating} out of 5`}>
+                  <span className="text-[15px] tracking-[1px] text-gold" role="img" aria-label={`Rated ${casino.rating} out of 5`}>
                     {'★'.repeat(casino.rating)}
                     <span className="text-star-empty" aria-hidden>{'★'.repeat(5 - casino.rating)}</span>
                   </span>

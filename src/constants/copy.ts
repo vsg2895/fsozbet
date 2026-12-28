@@ -77,12 +77,19 @@ export const COPY = {
     heroTail: 'for real value',
     heroSubtitle:
       'A big headline number means little until you see the wagering, max-bet rule and cashout cap. We claim each offer, play it through, and rate what’s left.',
-    // The mono labels over each home section — the mockup's `// ranking`.
-    rankingLabel: '// ranking',
-    indexLabel: '// index',
-    methodLabel: '// method',
-    offersLabel: '// offers',
-    faqLabel: '// faq',
+    /*
+     * The mono labels over each home section.
+     *
+     * They were written as source comments — `// ranking`, `// index` — which
+     * is the mockup's joke and reads to a visitor as a page that has shipped
+     * with its markup showing. The MONO TYPE is the motif and it is kept; the
+     * comment syntax is not, so each one is now the words it always meant.
+     */
+    rankingLabel: 'Ranking',
+    indexLabel: 'Index',
+    methodLabel: 'Method',
+    offersLabel: 'Offers',
+    faqLabel: 'FAQ',
     topCasinosTitle: 'Top Spin Casinos',
     topCasinosSubtitle: 'Ranked by what their spin offers are really worth. Filter by category.',
     featuredCasinos: 'Browse rankings',

@@ -14,7 +14,7 @@ function Stars({ rating }: { rating: number }) {
     <span
       className="inline-flex items-center tracking-[1px] text-[15px] leading-none"
       role="img"
-      aria-label={`${rating} out of 5`}
+      aria-label={`Rated ${rating} out of 5`}
     >
       {Array.from({ length: 5 }, (_, i) => (
         <span key={i} className={i < filled ? 'text-gold' : 'text-star-empty'} aria-hidden>
