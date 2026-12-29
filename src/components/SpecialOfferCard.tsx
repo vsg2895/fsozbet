@@ -127,7 +127,7 @@ export default function SpecialOfferCard({
       <td className="px-[18px] py-3.5 text-right align-middle max-md:p-0">
         {claim && claimable ? (
           offer.affiliate_url ? (
-            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" className="btn-l min-h-11 whitespace-nowrap px-4 text-sm">
+            <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-l min-h-11 whitespace-nowrap px-4 text-sm">
               Claim
             </a>
           ) : (
