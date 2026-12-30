@@ -24,18 +24,25 @@ const TH = 'px-[18px] py-3.5 text-left font-mono text-[11.5px] font-medium upper
  * row is dropped and every row becomes a stacked card, so nothing scrolls
  * sideways on a phone.
  */
+/**
+ * `cta` renames the call to action for ONE caller — the offer page's "More
+ * offers" list, which passes the admin's `more_card_cta`. Everywhere else the
+ * word is the site's own, because that key belongs to that section.
+ */
 export function OfferTable({
   offers,
   lead = 'casino',
   logo,
   claim = true,
   caption,
+  cta,
 }: {
   offers: SpecialOffer[]
   lead?: Lead
   logo?: string | null
   claim?: boolean
   caption?: string
+  cta?: string
 }) {
   if (offers.length === 0) return null
 
@@ -53,7 +60,7 @@ export function OfferTable({
         </thead>
         <tbody>
           {offers.map((offer) => (
-            <SpecialOfferCard key={offer.id} offer={offer} lead={lead} logo={logo} claim={claim} />
+            <SpecialOfferCard key={offer.id} offer={offer} lead={lead} logo={logo} claim={claim} cta={cta} />
           ))}
         </tbody>
       </table>
@@ -79,11 +86,14 @@ export default function SpecialOfferCard({
   lead = 'casino',
   logo: logoOverride,
   claim = true,
+  cta,
 }: {
   offer: SpecialOffer
   lead?: Lead
   logo?: string | null
   claim?: boolean
+  /** See OfferTable above: the offer page's "More offers" list passes it. */
+  cta?: string
 }) {
   const logo = logoOverride ?? resolveImageUrl(offer.casino?.image_path ?? offer.image_path)
   const casinoName = offer.casino?.name ?? ''
@@ -128,13 +138,13 @@ export default function SpecialOfferCard({
         {claim && claimable ? (
           offer.affiliate_url ? (
             <a href={offer.affiliate_url} target="_blank" rel="nofollow sponsored noopener" data-offer-id={offer.id} className="btn-l min-h-11 whitespace-nowrap px-4 text-sm">
-              Claim
+              {cta ?? 'Claim'}
             </a>
           ) : (
             // No affiliate URL of its own: the offer's page is the only place
             // that can lead to the operator. An internal link, so no sponsored rel.
             <Link href={href} className="btn-l min-h-11 whitespace-nowrap px-4 text-sm">
-              Claim
+              {cta ?? 'Claim'}
             </Link>
           )
         ) : (
